@@ -12,10 +12,10 @@ const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 const css = c => 'rgb(' + c.map(Math.round).join(',') + ')';
 const BAYER = [0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21];
 
-const cv = document.getElementById('scene'), g = cv.getContext('2d');
-const base = document.createElement('canvas'), b = base.getContext('2d');
+const cv = document.getElementById('scene');
+let city;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let W, H, hz, pal, stacks = [], lamps = [], ph = 3, dark = false;
+let pal, ph = 3, dark = false;
 
 function palette() {
   let i = 0;
@@ -33,27 +33,32 @@ function palette() {
   document.querySelector('meta[name=theme-color]').content = css(top);
 }
 
-function drawBase() {
+// Индексы цветов храним отдельно. Геометрия города меняется только при resize.
+const indexColor = i => 'rgb(' + i + ',0,0)';
+function mapCity(image, W, H, hz) {
+  const base = document.createElement('canvas');
+  image.width = base.width = W; image.height = base.height = H;
+  const b = base.getContext('2d'), g = image.getContext('2d');
   // небо с упорядоченным дизерингом
   const img = b.createImageData(W, H), d = img.data, N = 6;
-  const cols = Array.from({ length: N + 1 }, (_, i) => mix(pal.top, pal.bottom, i / N));
+
   const sx = W * (W > H ? .74 : .3), sy = hz * .4, sr = hz * .2;
   for (let y = 0, p = 0; y < H; y++) for (let x = 0; x < W; x++, p += 4) {
     const th = (BAYER[(y & 7) * 8 + (x & 7)] + .5) / 64;
-    let c = y >= hz ? pal.ground : cols[Math.min(N, Math.floor(y / hz * N + th))];
+    let c = y >= hz ? 7 : Math.min(N, Math.floor(y / hz * N + th));
     if (y < hz) {
       const r = Math.hypot(x - sx, y - sy);
-      if (r < sr || (r < sr * 1.7 && (1 - (r - sr) / (sr * .7)) * .5 > th)) c = pal.sun;
+      if (r < sr || (r < sr * 1.7 && (1 - (r - sr) / (sr * .7)) * .5 > th)) c = 8;
     }
-    d[p] = c[0]; d[p + 1] = c[1]; d[p + 2] = c[2]; d[p + 3] = 255;
+    d[p] = c; d[p + 3] = 255;
   }
   b.putImageData(img, 0, 0);
   // завод
   let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  stacks = []; lamps = [];
+  const stacks = [], lamps = [];
   const u = hz / 100, R = (x, y, w, h) => b.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
-  for (const [color, k] of [[mix(pal.back, pal.bottom, dark ? .3 : .45), 1.25], [pal.back, .85]]) {
-    b.fillStyle = css(color);
+  for (const [color, k] of [[9, 1.25], [10, .85]]) {
+    b.fillStyle = indexColor(color);
     for (let x = -8; x < W;) {
       const kind = rnd(), front = k < 1;
       let w;
@@ -73,39 +78,79 @@ function drawBase() {
         w = 26 * u; const h = 11 * u * k, n = w / 3;
         R(x, hz - h, w, h);
         for (let i = 0; i < w; i++) R(x + i, hz - h - (i % n) / n * 6 * u, 1, 7 * u);
-        if (front) { b.fillStyle = css(pal.sun); for (let i = 0; i < 4; i++) if (rnd() > .3) R(x + (3 + i * 6) * u, hz - h + 3 * u, 3 * u, 2 * u); b.fillStyle = css(color); }
+        if (front) { b.fillStyle = indexColor(8); for (let i = 0; i < 4; i++) if (rnd() > .3) R(x + (3 + i * 6) * u, hz - h + 3 * u, 3 * u, 2 * u); b.fillStyle = indexColor(color); }
       }
       x += w + rnd() * 10 * u;
     }
   }
-  b.fillStyle = css(pal.back); // отблески на земле по краям
+  b.fillStyle = indexColor(10); // отблески на земле по краям
   for (let i = 0; i < 26; i++) { const e = rnd(), x = e < .5 ? rnd() * W * .22 : W * (.78 + rnd() * .22); R(x, hz + 3 + rnd() * (H - hz), 4 + rnd() * 14, 1); }
+  const raster = b.getImageData(0, 0, W, H);
+  const indices = Uint8Array.from({ length: W * H }, (_, i) => raster.data[i * 4]);
+  return { W, H, hz, g, base, b, indices, raster, stacks, lamps, image };
+}
+function drawBase({ b, raster, indices }) {
+  const colors = Array.from({ length: 7 }, (_, i) => mix(pal.top, pal.bottom, i / 6));
+  colors.push(pal.ground, pal.sun, mix(pal.back, pal.bottom, dark ? .3 : .45), pal.back);
+  const pixels = raster.data;
+  for (let i = 0, p = 0; i < indices.length; i++, p += 4) {
+    const c = colors[indices[i]];
+    pixels[p] = c[0]; pixels[p + 1] = c[1]; pixels[p + 2] = c[2];
+  }
+  b.putImageData(raster, 0, 0);
 }
 
-function frame(t) {
+function frame(t, { W, H, hz, g, base, stacks, lamps } = city) {
+  const alarm = ph === 0;
+  if (calm) t = 0;
   g.drawImage(base, 0, 0);
-  g.fillStyle = css(mix(pal.bottom, pal.sun, dark ? .25 : .6));
+  g.fillStyle = alarm ? '#781335' : css(mix(pal.bottom, pal.sun, dark ? .25 : .6));
   const u = hz / 100;
   for (const [x, y, k] of stacks) for (let i = 0; i < 6; i++) {
-    const a = (i / 6 + t * .035 + x * .13) % 1, r = (1.5 + a * 5) * u * k * (a > .75 ? (1 - a) * 4 : 1);
+    const a = (i / 6 + t * .035 + x * .13) % 1, r = (alarm ? 1.55 : 1) * (1.5 + a * 5) * u * k * (a > .75 ? (1 - a) * 4 : 1);
     const cx = x + (a * a * 26 + Math.sin(a * 7 + x)) * u, cy = y - a * 26 * u * k - r * .4;
     for (let q = -Math.ceil(r); q <= r; q++) { const h = Math.sqrt(Math.max(0, r * r - q * q)); if (h >= 1) g.fillRect(Math.round(cx - h), Math.round(cy + q), Math.round(h * 2), 1); }
   }
+  if (alarm) {
+    const pulse = .65 + Math.sin(t * 4) * .3;
+    for (const [x, y] of stacks) {
+      g.fillStyle = 'rgba(255,24,16,' + pulse + ')';
+      g.fillRect(Math.floor(x)-4, Math.floor(y)-5, 9, 6);
+      g.fillStyle = '#fff499';
+      g.fillRect(Math.floor(x)-1, Math.floor(y)-4, 3, 3);
+    }
+    g.fillStyle = 'rgba(240,15,0,' + pulse * .16 + ')';
+    g.fillRect(0, 0, W, hz);
+  } else if (ph === 14) {
+    g.fillStyle = '#acff78';
+    for (let i = 0; i < W / 4; i++) {
+      const y = Math.floor((i * 43 + t * (46 + i % 5 * 10)) % hz);
+      g.fillRect(Math.floor((i * 157 - y * .2 + W) % W), y, 1, 2 + i % 5);
+    }
+  }
   if (Math.floor(t * .8) % 2) { g.fillStyle = css(pal.sun); for (const [x, y] of lamps) g.fillRect(Math.round(x - 1), Math.round(y), 2, 2); }
 }
-function rebuild() { palette(); drawBase(); frame(performance.now() / 1000); if (window.Ghost) Ghost.tint(pal, dark); }
+function rebuild() { palette(); drawBase(city); frame(performance.now() / 1000); if (window.Ghost) Ghost.tint(pal, dark); }
 function resize() {
   const s = innerWidth > 900 ? 4 : 3;
-  W = Math.ceil(innerWidth / s); H = Math.ceil(innerHeight / s);
+  const W = Math.ceil(innerWidth / s), H = Math.ceil(innerHeight / s);
   const f = innerWidth > 900 ? .62 : .54;
-  hz = Math.round(H * f);
+  const hz = Math.round(H * f);
   document.documentElement.style.setProperty('--hz', f * innerHeight + 'px');
-  cv.width = base.width = W; cv.height = base.height = H;
-  rebuild();
+  city = mapCity(cv, W, H, hz); rebuild();
+}
+// Отдельный пейзаж с постоянным соотношением сторон для открыток.
+let postcard;
+function snapshot() {
+  postcard ??= mapCity(document.createElement('canvas'), 250, 163, 108);
+  drawBase(postcard);
+  frame(performance.now() / 1000, postcard);
+  return postcard.image;
 }
 let queued = false;
 window.Scene = {
-  set(o) { if ('ph' in o) ph = o.ph; if ('dark' in o) dark = o.dark; if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; rebuild(); }); } },
+  snapshot,
+  set(o) { if ((o.ph ?? ph) === ph && (o.dark ?? dark) === dark) return; if ('ph' in o) ph = o.ph; if ('dark' in o) dark = o.dark; if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; rebuild(); }); } },
   get ph() { return ph; }, get pal() { return pal; }, get dark() { return dark; }, calm,
 };
 addEventListener('resize', resize); resize();
