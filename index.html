@@ -3,42 +3,119 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2f176b">
 <title>acid.dev</title>
-<meta name="description" content="Портфолио acid, Python-разработчика из Перми. Веб-сервисы, игры и эксперименты с 3D.">
-<link rel="preload" href="acid-dev/sky.webp" as="image">
-<link rel="preload" href="acid-dev/yuna-face.bin" as="fetch" crossorigin>
-<link rel="stylesheet" href="acid-dev/style.css">
-<script defer src="three.min.js"></script><script defer src="acid-dev/model.js"></script><script defer src="acid-dev/ui.js"></script><script defer src="acid-dev/fallback.js"></script><script defer src="acid-dev/avatar.js"></script>
+<meta name="description" content="Йоу, меня зовут Acid. Тут можешь увидеть мои работы и то, чем я вообще занимаюсь.">
+<meta name="theme-color" content="#ff6a13">
+<link rel="icon" href="img/ghost.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="js/three.min.js"></script>
+<script defer src="js/scene.js"></script>
+<script defer src="js/ghost.js"></script>
+<script defer src="js/synth.js"></script>
+<script defer src="js/app.js"></script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="cat" viewBox="0 0 25 20"><path fill="#412952" d="M2 0h4v2h3v2h7V2h3V0h4v8h2v8h-2v2h-4v2H6v-2H2v-2H0V8h2z"/><path fill="#fff5ff" d="M3 1h2v2h3v2h9V3h3V1h2v8h2v6h-2v2h-4v2H7v-2H3v-2H1V9h2z"/><path fill="#ff91c0" d="M4 4h1v1h2v2H4zm17 0h-1v1h-2v2h3zM3 13h4v2H3zm15 0h4v2h-4z"/><path fill="#432951" d="M6 9h2v4H6zm11 0h2v4h-2zm-8 4h1v1h2v-2h1v2h2v-1h1v2h-2v1h-1v-1h-1v1h-1v-1H9z"/></symbol>
-<symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.53-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.94 10.94 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.64 1.59.24 2.76.12 3.05a4.47 4.47 0 0 1 1.19 3.09c0 4.42-2.7 5.4-5.26 5.68.42.35.78 1.05.78 2.13v3.14c0 .3.21.66.79.55A11.5 11.5 0 0 0 12 .8"/></symbol>
-<symbol id="tg" viewBox="0 0 24 24"><path fill="currentColor" d="M1.9 10.8 21.3 3c1.2-.44 1.8.28 1.43 1.97L19.6 20c-.22 1-1 1.23-1.94.62l-5.32-3.93-2.56 2.48c-.36.34-.65.51-1.11.51l.4-5.42 10.08-9c.45-.4-.09-.54-.68-.16L5.97 13l-4.1-1.3c-.91-.3-.93-.54.03-.9Z"/></symbol>
-<symbol id="heart" viewBox="0 0 13 12"><path fill="#702b73" d="M2 0h3v1h1v1h1V1h1V0h3v1h1v1h1v4h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v-1H5v-1H4V9H3V8H2V7H1V6H0V2h1V1h1Z"/><path fill="#ff5392" d="M2 1h3v1h1v1h1V2h1V1h3v1h1v4h-1v1h-1v1H9v1H8v1H7v1H6v-1H5V9H4V8H3V7H2V6H1V2h1z"/><path fill="#ff99be" d="M2 1h3v1h1v1h1V2h1V1h3v1h1v2h-2v1H8v1H5V5H2V4H1V2h1Z"/><path fill="white" d="M2 2h2v1H3v1H2zM8 2h2v1H8z"/></symbol>
-<symbol id="star" viewBox="0 0 11 13"><path fill="currentColor" d="M5 0h1v3h1v2h2v1h2v1H9v1H7v2H6v3H5v-3H4V8H2V7H0V6h2V5h2V3h1z"/></symbol>
-<symbol id="pc" viewBox="0 0 32 24"><path fill="#49396d" d="M6 0h20v2h2v15h-2v2h3v2h2v3H1v-3h2v-2h3v-2H4V2h2z"/><path fill="#ffedf7" d="M6 2h20v14H6zM4 20h24v2H4z"/><path fill="#9985cb" d="M6 16h20v2H6zM5 21h2v1H5zm4 0h2v1H9zm4 0h6v1h-6z"/><path fill="#443067" d="M8 3h16v11H8z"/><path fill="#80f6fb" d="M11 5h2v1h1v1h1v2h-1v1h-1v1h-2V9h1V7h-1zm5 5h5v1h-5z"/><path fill="#ff5c9b" d="M22 15h2v1h-2z"/></symbol>
-<symbol id="mail" viewBox="0 0 30 22"><path fill="#494175" d="M0 0h30v22H0z"/><path fill="#fffbf6" d="M2 2h26v18H2z"/><path fill="#a296d4" d="m2 3 13 10L28 3v3l-6 5 6 6v3l-8-8-5 4-5-4-8 8v-3l6-6-6-5z"/><use href="#heart" x="9" y="6" width="12" height="11"/></symbol>
+<svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+<symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.53-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.94 10.94 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.64 1.59.24 2.76.12 3.05a4.47 4.47 0 0 1 1.19 3.09c0 4.42-2.7 5.4-5.26 5.68.42.35.78 1.05.78 2.13v3.14c0 .3.21.66.79.55A11.5 11.5 0 0 0 12 .8"/></symbol>
+<symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" d="M1.9 10.8 21.3 3c1.2-.44 1.8.28 1.43 1.97L19.6 20c-.22 1-1 1.23-1.94.62l-5.32-3.93-2.56 2.48c-.36.34-.65.51-1.11.51l.4-5.42 10.08-9c.45-.4-.09-.54-.68-.16L5.97 13l-4.1-1.3c-.91-.3-.93-.54.03-.9Z"/></symbol>
 </defs></svg>
-<div class="sky"></div><div class="stars" aria-hidden="true"></div>
-<header><h1><svg><use href="#cat"/></svg><span data-pixel>acid.dev</span></h1>
-<div class="tools">
-<button id="theme" class="key" aria-label="Включить ночную тему" title="Сменить тему"><svg viewBox="0 0 20 20"><path class="moon" fill="currentColor" d="M8 1h3v2H9v2H8v4h2v2h2v1h4v-1h2v3h-2v2h-2v2H7v-1H5v-2H3v-2H2V7h1V5h2V3h3zM15 2h1v2h2v1h-2v2h-1V5h-2V4h2z"/><path class="sun" fill="currentColor" d="M9 0h2v4H9zm0 16h2v4H9zM0 9h4v2H0zm16 0h4v2h-4zM7 6h6v2h2v5h-2v2H7v-2H5V8h2zM2 2h3v3H2zm13 0h3v3h-3zM2 15h3v3H2zm13 0h3v3h-3z"/></svg></button>
-<button id="full" class="key" aria-label="На весь экран" title="На весь экран"><svg viewBox="0 0 20 20"><path fill="currentColor" d="M1 1h7v3H4v4H1zm11 0h7v7h-3V4h-4zM1 12h3v4h4v3H1zm15 0h3v7h-7v-3h4z"/></svg></button>
-</div></header>
+
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header>
+  <a class="logo" href="#" id="logo">acid.dev</a>
+  <div class="tools">
+    <button class="key square" id="light" aria-pressed="false" aria-label="Выключить свет" title="Свет"><i data-px="bulb"></i></button>
+    <button class="key square" id="sound" aria-pressed="true" aria-label="Выключить звуки" title="Звуки"><i data-px="speaker"></i></button>
+  </div>
+</header>
+
+<nav class="disks" aria-label="Разделы">
+  <a class="disk d1" href="#about"><span class="shell"><span class="shutter"></span><span class="label"><b>Обо мне</b><i data-px="ghost"></i></span></span></a>
+  <a class="disk d2" href="#projects"><span class="shell"><span class="shutter"></span><span class="label"><b>Проекты</b><i data-px="screen"></i></span></span></a>
+  <a class="disk d3" href="#contacts"><span class="shell"><span class="shutter"></span><span class="label"><b>Связь</b><i data-px="mail"></i></span></span></a>
+  <a class="disk d4" href="#synth"><span class="shell"><span class="shutter"></span><span class="label"><b>Кислота</b><i data-px="wave"></i></span></span></a>
+</nav>
+
 <main>
-<nav aria-label="Разделы портфолио"></nav>
-<section class="hero" aria-label="Маскот Юна">
-<div class="ornaments" aria-hidden="true"></div>
-<canvas id="yuna" tabindex="0" role="button" aria-label="Юна. Потяни или используй стрелки, чтобы повернуть. Нажми, чтобы поздороваться."></canvas>
-<a class="key social git" href="https://github.com/cryptonikgem-sys" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg><use href="#github"/></svg></a>
-<a class="key social tg" href="https://t.me/acidmthrfckr" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg><use href="#tg"/></svg></a>
-</section>
-<div class="under">
-<button class="key open" data-page="1"><span data-pixel>Мои проекты</span></button>
-<div class="hint"><svg viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="1" width="14" height="20" rx="7"/><path d="M10 5v5"/></svg><span>Потяни, чтобы покрутить</span></div>
-</div>
+  <div class="stage" id="stage">
+    <button id="ghost" aria-label="Призрак. Нажми, чтобы напугать, или потяни, чтобы покрутить"><canvas></canvas><img src="img/ghost.svg" alt="" hidden></button>
+    <div class="bubble" id="bubble" role="status" hidden></div>
+    <div class="scribble" aria-hidden="true"><span>потрогай меня</span><svg viewBox="0 0 90 50"><path d="M4 8c22 28 46 34 76 30M66 27l15 11-17 9"/></svg></div>
+    <a class="key square social gh" href="https://github.com/cryptonikgem-sys" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg><use href="#i-github"/></svg></a>
+    <a class="key square social tg" href="https://t.me/acidmthrfckr" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg><use href="#i-tg"/></svg></a>
+  </div>
+
+  <section class="intro" id="intro">
+    <h1>Йоу, меня зовут Acid</h1>
+    <p>Тут можешь увидеть мои работы и то, чем я вообще занимаюсь.</p>
+    <a class="key big" href="#projects">Мои проекты</a>
+  </section>
+
+  <section class="win" id="about" aria-labelledby="t1" hidden>
+    <div class="bar"><h2 id="t1">Обо мне</h2><a class="x" href="#" aria-label="Закрыть">×</a></div>
+    <div class="body" tabindex="-1">
+      <p class="lead">Йоу, меня зовут Acid. Тут можешь увидеть мои работы и то, чем я вообще занимаюсь.</p>
+      <h3>На чём написан мой код</h3>
+      <div class="langs" aria-hidden="true"><i style="flex:78.6"></i><i style="flex:15.8"></i><i style="flex:5.1"></i></div>
+      <ul class="legend"><li>JavaScript 78,6%</li><li>CSS 15,8%</li><li>HTML 5,1%</li></ul>
+      <p class="small">Посчитано по открытым репозиториям на GitHub, декабрь 2026.</p>
+      <div class="row"><a class="key" href="#projects">Смотреть проекты</a><a class="key plain" href="#contacts">Написать мне</a></div>
+    </div>
+  </section>
+
+  <section class="win" id="projects" aria-labelledby="t2" hidden>
+    <div class="bar"><h2 id="t2">Проекты</h2><a class="x" href="#" aria-label="Закрыть">×</a></div>
+    <div class="body" tabindex="-1">
+      <article class="project">
+        <img src="img/washtime.webp" width="2172" height="724" alt="Чёрная машина под струёй воды, обложка WashTime">
+        <h3>WashTime</h3>
+        <p>Онлайн-запись на автомойку и кабинет владельца. Клиент выбирает тип машины, услуги и время, а сервер следит, чтобы два заказа не попали в один бокс.</p>
+        <ul class="facts"><li>Календарь, прайс и боксы для нескольких моек</li><li>Уведомления о заказах в Telegram</li><li>Node.js и SQLite, без установки зависимостей</li></ul>
+        <a class="key" href="https://github.com/cryptonikgem-sys/washtime" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>Код WashTime</a>
+      </article>
+      <article class="project">
+        <img src="img/portfolio.jpg" width="1000" height="533" loading="lazy" alt="Главная страница этого сайта: 3D-призрак на фоне кислотного заката">
+        <h3>acid-portfolio</h3>
+        <p>Сайт, на котором ты сейчас. Призрака можно крутить, а он следит за курсором. Прошлая версия с 3D-девушкой Юной осталась в истории репозитория.</p>
+        <ul class="facts"><li>3D на Three.js</li><li>Шкала pH перекрашивает весь сайт</li><li>Синтезатор кислотного баса</li></ul>
+        <a class="key" href="https://github.com/cryptonikgem-sys/acid-portfolio" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>Код портфолио</a>
+      </article>
+      <div id="more"></div>
+    </div>
+  </section>
+
+  <section class="win" id="contacts" aria-labelledby="t3" hidden>
+    <div class="bar"><h2 id="t3">Связь</h2><a class="x" href="#" aria-label="Закрыть">×</a></div>
+    <div class="body" tabindex="-1">
+      <p class="lead">Пиши, если хочешь что-то сделать вместе.</p>
+      <dl class="contacts">
+        <div><dt>Telegram</dt><dd><a href="https://t.me/acidmthrfckr" target="_blank" rel="noopener">@acidmthrfckr</a></dd></div>
+        <div><dt>Почта</dt><dd><a href="mailto:cryptonikgem@gmail.com">cryptonikgem@gmail.com</a><button class="key small-key plain" id="copy">Скопировать</button></dd></div>
+        <div><dt>GitHub</dt><dd><a href="https://github.com/cryptonikgem-sys" target="_blank" rel="noopener">cryptonikgem-sys</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="win" id="synth" aria-labelledby="t4" hidden>
+    <div class="bar"><h2 id="t4">Кислота</h2><a class="x" href="#" aria-label="Закрыть">×</a></div>
+    <div class="body" tabindex="-1">
+      <p>Кислотный бас в духе эйсид-хауса. Расставь ноты и крути pH: чем он ниже, тем злее звук.</p>
+      <div class="grid" id="grid" role="group" aria-label="Ноты по шагам"></div>
+      <div class="row"><button class="key" id="play" aria-pressed="false">Играть</button><button class="key plain" id="dice">Случайный бас</button></div>
+      <label class="tempo">pH <input type="range" id="ph2" min="0" max="14" step="0.1" value="3"><output id="phout">3</output></label>
+      <label class="tempo">Темп <input type="range" id="tempo" min="90" max="160" value="126"><output id="bpm">126</output></label>
+      <p class="small">Есть секрет: закрой окно и набери на клавиатуре acid. С телефона пять раз нажми на логотип.</p>
+    </div>
+  </section>
 </main>
-<dialog aria-labelledby="caption"><div class="window"><div class="strip"><h2 id="caption"></h2><button aria-label="Закрыть" class="close">×</button></div><div class="body"></div></div></dialog>
-</body></html>
+
+<div class="ph" id="phbox">
+  <output id="phname" for="ph"></output>
+  <div class="strip"><input type="range" id="ph" min="0" max="14" step="0.1" value="3" aria-label="Кислотность сайта, pH"></div>
+  <b id="phnum">pH 3</b>
+</div>
+<noscript><style>.win{display:block!important;position:static!important}</style></noscript>
+</body>
+</html>
