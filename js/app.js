@@ -5,7 +5,6 @@ const store = { get(k) { try { return localStorage.getItem('acid.' + k); } catch
 
 /* пиксельные значки */
 const ICONS = {
-  factory: ['.........##.','.........##.','.........##.','...#...#.##.','..##..##.##.','.###.###.##.','############','#..##..##..#','############','############'],
   trophy: ['..#######..','###########','#.#######.#','##.#####.##','.###...###.','....###....','.....#.....','....###....','..#######..'],
   play: ['##.....','####...','######.','#######','######.','####...','##.....'],
   danger: ['.....#.....','....###....','...##.##...','..###.###..','.#########.','####...####','###########'],
@@ -40,26 +39,13 @@ const LINES = { about: ['happy', 'Это про моего босса'], project
 let current = '';
 function route(first) {
   const id = pages.includes(location.hash.slice(1)) ? location.hash.slice(1) : '';
-  const plant = location.hash === '#factory';
-  root.classList.toggle('panorama', plant);
-  $('#factory').hidden = !plant;
   pages.forEach(p => { $('#' + p).hidden = p !== id; });
   document.querySelectorAll('.disk').forEach(a => a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   root.classList.toggle('open', !!id);
   document.title = id ? $('#' + id + ' h2').textContent + ' · acid.dev' : 'acid.dev';
-  if (plant) {
-    document.title = 'Завод · acid.dev';
-    $('#plantTitle').focus({ preventScroll: true });
-    bubble.hidden = true;
-  } else if (id) { $('#' + id + ' .body').scrollTop = 0; $('#' + id + ' .body').focus({ preventScroll: true }); Ghost.mood(LINES[id][0], 2600); say(LINES[id][1]); }
-  else {
-    bubble.hidden = true;
-    if (!first && current) {
-      const back = current === 'factory' ? $('#factoryLink') : $('.disk[href="#' + current + '"]');
-      back.focus({ preventScroll: true });
-    }
-  }
-  current = plant ? 'factory' : id; scrollTo(0, 0);
+  if (id) { $('#' + id + ' .body').scrollTop = 0; $('#' + id + ' .body').focus({ preventScroll: true }); Ghost.mood(LINES[id][0], 2600); say(LINES[id][1]); }
+  else { bubble.hidden = true; if (!first && current) $('.disk[href="#' + current + '"]').focus({ preventScroll: true }); }
+  current = id; scrollTo(0, 0);
 }
 addEventListener('hashchange', () => route());
 document.addEventListener('click', e => {
@@ -67,7 +53,7 @@ document.addEventListener('click', e => {
   if (a) { e.preventDefault(); if (location.hash) { history.pushState(null, '', location.pathname + location.search); route(); } }
   if (e.target.closest('.key,.disk,.x')) Synth.blip();
 });
-addEventListener('keydown', e => { if (e.key === 'Escape' && current && !document.querySelector('dialog[open]')) $(current === 'factory' ? '.plant-back' : '#' + current + ' .x').click(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && current && !document.querySelector('dialog[open]')) $('#' + current + ' .x').click(); });
 
 /* призрак */
 const POKES = [['boo', 'БУ!'], ['happy', 'Очки забыл, вернулся'], ['love', 'Ладно, ты мне нравишься'], ['grumpy', 'Я вообще-то работаю'], ['wow', 'Ты меня видишь?!'], ['happy', 'Потяни меня, покружимся']];
@@ -92,8 +78,6 @@ function setPh(v, quiet) {
   root.classList.toggle('mutant', v === 14);
   $('#hazard').hidden = !incident;
   if (incident) $('#hazard b').textContent = v === 0 ? 'АВАРИЯ' : 'КИСЛОТНЫЙ ДОЖДЬ';
-  $('#trip').setAttribute('aria-pressed', v === 0);
-  $('#rain').setAttribute('aria-pressed', v === 14);
   if (!quiet && incident && prev !== v) {
     Lab.unlock(v === 0 ? 'alarm' : 'mutant');
     Ghost.mood(v === 0 ? 'wow' : 'grumpy', 3300);
@@ -108,9 +92,6 @@ function setPh(v, quiet) {
 }
 function choosePh(v) { stopRave(); setPh(v); store.set('ph', v); }
 [ph, $('#ph2')].forEach(el => el.addEventListener('input', () => choosePh(+el.value)));
-$('#trip').onclick = () => choosePh(Scene.ph === 0 ? 3 : 0);
-$('#rain').onclick = () => choosePh(Scene.ph === 14 ? 3 : 14);
-$('#normal').onclick = () => choosePh(3);
 function setDark(on) { Scene.set({ dark: on }); $('#light').setAttribute('aria-pressed', on); $('#light').setAttribute('aria-label', on ? 'Включить свет' : 'Выключить свет'); }
 $('#light').onclick = () => { const on = !Scene.dark; setDark(on); if (on) Lab.unlock('night'); store.set('dark', +on); Ghost.mood(on ? 'boo' : 'wow', 1800); say(on ? 'Зато я свечусь' : 'Ай, ярко', 2600); };
 function setSound(on) { Synth.mute(!on); $('#sound').setAttribute('aria-pressed', on); $('#sound').setAttribute('aria-label', on ? 'Выключить звуки' : 'Включить звуки'); }
