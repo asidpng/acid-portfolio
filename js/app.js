@@ -5,6 +5,7 @@ const store = { get(k) { try { return localStorage.getItem('acid.' + k); } catch
 
 /* пиксельные значки */
 const ICONS = {
+  tape: ['.##########.', '############', '#..........#', '#..##..##..#', '#..##..##..#', '#..........#', '############', '##........##'],
   trophy: ['..#######..','###########','#.#######.#','##.#####.##','.###...###.','....###....','.....#.....','....###....','..#######..'],
   play: ['##.....','####...','######.','#######','######.','####...','##.....'],
   danger: ['.....#.....','....###....','...##.##...','..###.###..','.#########.','####...####','###########'],
@@ -35,27 +36,45 @@ function say(text, ms = 4200) {
 
 /* разделы */
 const pages = ['about', 'projects', 'contacts', 'synth', 'content'];
-const LINES = { content: ['wow', 'Свежак из канала!'], about: ['happy', 'Это про моего босса'], projects: ['wow', 'Тут всё самое вкусное'], contacts: ['love', 'Пиши, он не кусается'], synth: ['happy', 'О, моя любимая'] };
 let current = '';
 function route(first) {
   const id = pages.includes(location.hash.slice(1)) ? location.hash.slice(1) : '';
+  if (!first && id === current) return;
+  if (current === 'synth' && !rave) Synth.stop();
+  if (id && rave) endParty();
+  document.querySelectorAll('dialog[open]:not(#studio)').forEach(panel => panel.close());
   pages.forEach(p => { $('#' + p).hidden = p !== id; });
-  document.querySelectorAll('.tape').forEach(a => a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  document.querySelectorAll('.tape').forEach(a => a.hash === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   root.classList.toggle('open', !!id);
-  document.title = id ? $('#' + id + ' h2').textContent + ' · acid.dev' : 'acid.dev';
-  if (id) { $('#' + id + ' .body').scrollTop = 0; $('#' + id + ' .body').focus({ preventScroll: true }); Ghost.mood(LINES[id][0], 2600); say(LINES[id][1]); }
-  else { bubble.hidden = true; if (!first && current) $('#boomTab').focus({ preventScroll: true }); }
+  root.dataset.record = id;
+  $('#stage').hidden = $('#intro').hidden = $('#scene').hidden = !!id;
+  clearInterval(typing); clearTimeout(hush); bubble.hidden = true;
   Tapes.sync(id);
+  Covers.show(id);
   Channel.setVisible(id === 'content');
-  current = id; scrollTo(0, 0);
+  if (id) {
+    const title = $('#' + id + ' h1');
+    document.title = title.textContent + ' · acid.dev';
+    title.focus({ preventScroll: true });
+  } else {
+    document.title = 'acid.dev';
+    if (!first && current) $('#boomTab').focus({ preventScroll: true });
+  }
+  current = id;
+  scrollTo(0, 0);
 }
+function home() {
+  if (!location.hash) return;
+  history.pushState(null, '', location.pathname + location.search);
+  route();
+}
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 addEventListener('hashchange', () => route());
 document.addEventListener('click', e => {
-  const a = e.target.closest('a[href="#"]');
-  if (a) { e.preventDefault(); if (location.hash) { history.pushState(null, '', location.pathname + location.search); route(); } }
+  if (e.target.closest('a[href="#"]') && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) { e.preventDefault(); home(); }
   if (e.target.closest('.key,.x')) Synth.blip();
 });
-addEventListener('keydown', e => { if (e.key === 'Escape' && current && !document.querySelector('dialog[open]')) $('#' + current + ' .x').click(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && current && !document.querySelector('dialog[open]')) home(); });
 
 /* призрак */
 const POKES = [['boo', 'БУ!'], ['happy', 'Очки забыл, вернулся'], ['love', 'Ладно, ты мне нравишься'], ['grumpy', 'Я вообще-то работаю'], ['wow', 'Ты меня видишь?!'], ['happy', 'Потяни меня, покружимся']];
@@ -121,6 +140,7 @@ fetch('https://api.github.com/users/cryptonikgem-sys/repos?per_page=100&sort=pus
 let typed = '', taps = [], rave = null;
 function stopRave() { if (rave) { clearInterval(rave.id); if (rave.music) Synth.stop(); const back = rave.ph; rave = null; return back; } }
 function startRave() {
+  if (current) home();
   if (rave) return;
   Lab.unlock('rave');
   const t0 = performance.now(), from = +ph.value, music = !Synth.playing; Synth.start(); Ghost.mood('love', 12000); say('КИСЛОТНАЯ ВЕЧЕРИНКА', 5000);

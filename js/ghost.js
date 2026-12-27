@@ -229,6 +229,7 @@ strap.rotation.x = Math.PI / 2 - rad(13); strap.position.set(0, .71, -.09); gogg
 /* движение */
 let tx = 0, ty = 0, rx = 0, ry = 0, spin = 0, vs = 0, drag = null, moved = 0, hop = 0, hidden = false, wave = 0, last = performance.now(), nextBlink = 2, moodTimer, active = last;
 addEventListener('pointermove', e => {
+  if (document.getElementById('stage').hidden) return;
   active = performance.now(); if (mood === 'sleep') api.mood('wow', 1200);
   const r = box.getBoundingClientRect();
   tx = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (innerWidth * .4)));
@@ -269,7 +270,7 @@ const api = window.Ghost = {
 let deadline = 0, previous = 0, slow = 0, recover = 0;
 function tick(now) {
   requestAnimationFrame(tick);
-  if (document.hidden || document.getElementById('studio').open) { last = now; previous = 0; return; }
+  if (document.hidden || document.getElementById('studio').open || (document.getElementById('stage').hidden && !document.getElementById('acid-portfolio').open)) { last = now; previous = 0; return; }
   const moving = drag !== null || now - active < 850 || Math.abs(vs) > .05 || hop > .01 || hidden;
   const fps = moving ? 60 : (calm || mood === 'sleep') ? 12 : 30;
   const period = 1000 / (software ? Math.min(fps, moving ? 30 : 16) : fps);

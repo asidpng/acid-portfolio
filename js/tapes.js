@@ -57,7 +57,7 @@
       ${screws}</svg>`;
   });
 
-  // Копии нужны только для полёта и для окна магнитофона.
+  // На обложке, в деке и в полёте используется одна и та же кассета.
   function visual(tape) {
     const el=document.createElement('span');
     el.className='replica '+tape.classList[1];
@@ -92,6 +92,10 @@
     if(studio.open) close();
     current=tapes.find(t=>t.hash==='#'+id);
     showTape(current);
+    if(current) {
+      const art=$(id).querySelector('.artwork');
+      if(!art.firstElementChild) art.append(visual(current));
+    }
   }
   function close() {
     session++;
@@ -104,15 +108,29 @@
     studio.close();
     showTape(current);
   }
-  tab.onclick=()=>{
+  function openStudio(){
     session++;
-    const start=tab.querySelector('svg').getBoundingClientRect();
+    const origin=current ? $('switchTape') : tab.querySelector('svg');
+    const start=origin.getBoundingClientRect();
     studio.showModal();
     const end=deck.getBoundingClientRect();
     const intro=move(deck,[{transform:relative(end,start)},{transform:'none'}],510);
-    intro.onfinish=()=>intro.cancel();
     (current||tapes[0]).focus({preventScroll:true});
-  };
+    return intro.finished.then(()=>intro.cancel(),()=>{});
+  }
+  tab.onclick=openStudio;
+  $('switchTape').onclick=openStudio;
+  document.querySelectorAll('.artwork').forEach(btn=>btn.onclick=openStudio);
+  // Быстрые ссылки тоже проходят через деку. Esc прерывает переход.
+  document.querySelectorAll('[data-load]').forEach(link=>link.onclick=async e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return;
+    const tape=tapes.find(t=>t.hash===link.hash);
+    if(!tape) return;
+    e.preventDefault();
+    const opened=openStudio(), token=session;
+    await opened;
+    if(session===token && !busy && !drag && studio.open) load(tape);
+  });
   $('leaveStudio').onclick=close;
   studio.addEventListener('cancel',e=>{e.preventDefault();close();});
 
@@ -171,9 +189,9 @@
       if(token!==session) return;
       close();
       if(tape) {
-        if(location.hash===tape.hash) document.querySelector(tape.hash+' .body').focus();
+        if(location.hash===tape.hash) document.querySelector(tape.hash+' h1').focus();
         else location.hash=tape.hash;
-      } else if(current) document.querySelector(current.hash+' .x').click();
+      } else if(current) $('logo').click();
     } catch (error) {
       if(token!==session) return;
       close();

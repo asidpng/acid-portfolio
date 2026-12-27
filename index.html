@@ -19,6 +19,8 @@
 <link rel="stylesheet" href="tapes.css">
 <script defer src="js/tapes.js"></script>
 <script defer src="js/feed.js"></script>
+<link rel="stylesheet" href="records.css">
+<script defer src="js/covers.js"></script>
 <script defer src="js/app.js"></script>
 </head>
 <body>
@@ -30,8 +32,9 @@
 <canvas id="scene" aria-hidden="true"></canvas>
 
 <header>
-  <a class="logo" href="#" id="logo">acid.dev</a>
+  <a class="logo" href="#" id="logo"><span class="on-record">← </span>acid.dev<span class="back-label on-record">На главную</span></a>
   <div class="tools">
+    <button id="switchTape" class="key on-record" aria-controls="studio" aria-haspopup="dialog"><i data-px="tape"></i><span>Сменить кассету</span></button>
     <button class="key square" id="trophy" aria-label="Достижения" title="Достижения" aria-haspopup="dialog"><i data-px="trophy"></i></button>
     <button class="key square" id="light" aria-pressed="false" aria-label="Выключить свет" title="Свет"><i data-px="bulb"></i></button>
     <button class="key square" id="sound" aria-pressed="true" aria-label="Выключить звуки" title="Звуки"><i data-px="speaker"></i></button>
@@ -174,24 +177,43 @@
   <section class="intro" id="intro">
     <h1>Йоу, меня зовут Acid</h1>
     <p>Тут можешь увидеть мои работы и то, чем я вообще занимаюсь.</p>
-    <a class="key big" href="#projects">Мои проекты</a>
+    <a class="key big" href="#projects" data-load>Мои проекты</a>
   </section>
 
-  <section class="win" id="about" aria-labelledby="t1" hidden>
-    <div class="bar"><h2 id="t1">Обо мне</h2><a class="x" href="#" aria-label="Закрыть">×</a></div>
-    <div class="body" tabindex="-1">
-      <p class="lead">Йоу, меня зовут Acid. Тут можешь увидеть мои работы и то, чем я вообще занимаюсь.</p>
-      <h3>На чём написан мой код</h3>
+  <section class="record" id="about" aria-labelledby="t1" hidden>
+    <div class="cover">
+      <div class="sleeve">
+        <div class="track"><span aria-hidden="true">▶</span> Кассета 01 <i></i></div>
+        <h1 id="t1" tabindex="-1">Обо мне</h1>
+        <p>Пишу код для веба и экспериментирую с 3D и звуком прямо в браузере.</p>
+      </div>
+      <button class="artwork" aria-label="Сменить кассету «Обо мне»" aria-controls="studio" aria-haspopup="dialog"></button>
+    </div>
+    <div class="record-body">
+      <div class="bio">
+        <h2>Йоу, я Acid!</h2>
+        <p>В WashTime я собираю сервис для автомоек. А этот сайт — моя площадка для экспериментов. Здесь можно покрутить призрака, устроить кислотный дождь и собрать свой бас.</p>
+        <div class="row"><a class="key" href="#projects" data-load>Смотреть проекты</a><a class="key plain" href="#contacts" data-load>Написать мне</a></div>
+      </div>
+      <div class="languages">
+      <h2><i data-px="screen"></i> На чём написан мой код</h2>
       <div class="langs" aria-hidden="true"><i style="flex:78.6"></i><i style="flex:15.8"></i><i style="flex:5.1"></i></div>
       <ul class="legend"><li>JavaScript 78,6%</li><li>CSS 15,8%</li><li>HTML 5,1%</li></ul>
       <p class="small">Посчитано по открытым репозиториям на GitHub, декабрь 2026.</p>
-      <div class="row"><a class="key" href="#projects">Смотреть проекты</a><a class="key plain" href="#contacts">Написать мне</a></div>
+      </div>
     </div>
   </section>
 
-  <section class="win" id="projects" aria-labelledby="t2" hidden>
-    <div class="bar"><h2 id="t2">Проекты</h2><a class="x" href="#" aria-label="Закрыть">×</a></div>
-    <div class="body" tabindex="-1">
+  <section class="record" id="projects" aria-labelledby="t2" hidden>
+    <div class="cover">
+      <div class="sleeve">
+        <div class="track"><span aria-hidden="true">▶</span> Кассета 02 <i></i></div>
+        <h1 id="t2" tabindex="-1">Проекты</h1>
+        <p>Две демки, которые можно запустить прямо здесь.</p>
+      </div>
+      <button class="artwork" aria-label="Сменить кассету «Проекты»" aria-controls="studio" aria-haspopup="dialog"></button>
+    </div>
+    <div class="record-body">
       <article class="project">
         <img loading="lazy" src="img/washtime.webp" width="2172" height="724" alt="Чёрная машина под струёй воды, обложка WashTime">
         <h3>WashTime</h3>
@@ -204,7 +226,7 @@
         <img src="img/portfolio.jpg" width="1000" height="533" loading="lazy" alt="Главная страница этого сайта: 3D-призрак на фоне кислотного заката">
         <h3>acid-portfolio</h3>
         <p>Сайт, на котором ты сейчас. Призрака можно крутить, а он следит за курсором. Прошлая версия с 3D-девушкой Юной осталась в истории репозитория.</p>
-        <ul class="facts"><li>3D на Three.js</li><li>Шкала pH перекрашивает весь сайт</li><li>Синтезатор кислотного баса</li></ul>
+        <ul class="facts"><li>3D на Three.js</li><li>Шкала pH меняет пейзаж на главной</li><li>Синтезатор кислотного баса</li></ul>
         <div class="row"><button class="key" data-demo="acid-portfolio" aria-haspopup="dialog"><i data-px="play"></i>Фотобудка</button>
         <a class="key plain" href="https://github.com/cryptonikgem-sys/acid-portfolio" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>Код портфолио</a></div>
       </article>
@@ -212,32 +234,54 @@
     </div>
   </section>
 
-  <section class="win" id="contacts" aria-labelledby="t3" hidden>
-    <div class="bar"><h2 id="t3">Связь</h2><a class="x" href="#" aria-label="Закрыть">×</a></div>
-    <div class="body" tabindex="-1">
-      <p class="lead">Пиши, если хочешь что-то сделать вместе.</p>
+  <section class="record" id="contacts" aria-labelledby="t3" hidden>
+    <div class="cover">
+      <div class="sleeve">
+        <div class="track"><span aria-hidden="true">▶</span> Кассета 03 <i></i></div>
+        <h1 id="t3" tabindex="-1">Связь</h1>
+        <p>Пиши, если хочешь что-то сделать вместе.</p>
+      </div>
+      <button class="artwork" aria-label="Сменить кассету «Связь»" aria-controls="studio" aria-haspopup="dialog"></button>
+    </div>
+    <div class="record-body">
       <dl class="contacts">
-        <div><dt>Telegram</dt><dd><a href="https://t.me/acidmthrfckr" target="_blank" rel="noopener">@acidmthrfckr</a></dd></div>
-        <div><dt>Почта</dt><dd><a href="mailto:cryptonikgem@gmail.com">cryptonikgem@gmail.com</a><button class="key small-key plain" id="copy">Скопировать</button></dd></div>
-        <div><dt>GitHub</dt><dd><a href="https://github.com/cryptonikgem-sys" target="_blank" rel="noopener">cryptonikgem-sys</a></dd></div>
+        <div><dt><svg><use href="#i-tg"/></svg>Telegram</dt><dd><a href="https://t.me/acidmthrfckr" target="_blank" rel="noopener">@acidmthrfckr</a></dd></div>
+        <div><dt><i data-px="mail"></i>Почта</dt><dd><a href="mailto:cryptonikgem@gmail.com">cryptonikgem@gmail.com</a><button class="key small-key plain" id="copy">Скопировать</button></dd></div>
+        <div><dt><svg><use href="#i-github"/></svg>GitHub</dt><dd><a href="https://github.com/cryptonikgem-sys" target="_blank" rel="noopener">cryptonikgem-sys</a></dd></div>
       </dl>
     </div>
   </section>
 
-  <section class="win" id="synth" aria-labelledby="t4" hidden>
-    <div class="bar"><h2 id="t4">Кислота</h2><a class="x" href="#" aria-label="Закрыть">×</a></div>
-    <div class="body" tabindex="-1">
-      <p>Кислотный бас в духе эйсид-хауса. Расставь ноты и крути pH: чем он ниже, тем злее звук.</p>
+  <section class="record" id="synth" aria-labelledby="t4" hidden>
+    <div class="cover">
+      <div class="sleeve">
+        <div class="track"><span aria-hidden="true">▶</span> Кассета 04 <i></i></div>
+        <h1 id="t4" tabindex="-1">Кислота</h1>
+        <p>Расставь ноты и крути pH. Чем он ниже, тем злее бас.</p>
+      </div>
+      <button class="artwork" aria-label="Сменить кассету «Кислота»" aria-controls="studio" aria-haspopup="dialog"></button>
+    </div>
+    <div class="record-body">
+      <div class="machine">
+      <div class="model"><h2><i data-px="wave"></i> ACID–08</h2><span aria-hidden="true">BASS SYNTHESIZER</span></div>
       <div class="grid" id="grid" role="group" aria-label="Ноты по шагам"></div>
-      <div class="row"><button class="key" id="play" aria-pressed="false">Играть</button><button class="key plain" id="dice">Случайный бас</button></div>
+      <div class="controls"><div class="row"><button class="key" id="play" aria-pressed="false">Играть</button><button class="key plain" id="dice">Случайный бас</button></div>
       <label class="tempo">pH <input type="range" id="ph2" min="0" max="14" step="0.1" value="3"><output id="phout">3</output></label>
       <label class="tempo">Темп <input type="range" id="tempo" min="90" max="160" value="126"><output id="bpm">126</output></label>
-      <p class="small">Есть секрет: закрой окно и набери на клавиатуре acid. С телефона пять раз нажми на логотип.</p>
+      </div></div>
+      <p class="small">Секрет на главной — набери на клавиатуре <b>acid</b> или пять раз нажми на логотип.</p>
     </div>
   </section>
-  <section class="win" id="content" aria-labelledby="t5" hidden>
-    <div class="bar"><h2 id="t5">Контентище!</h2><a class="x" href="#" aria-label="Закрыть">×</a></div>
-    <div class="body" tabindex="-1">
+  <section class="record" id="content" aria-labelledby="t5" hidden>
+    <div class="cover">
+      <div class="sleeve">
+        <div class="track"><span aria-hidden="true">▶</span> Кассета 05 <i></i></div>
+        <h1 id="t5" tabindex="-1">Контентище!</h1>
+        <p>Свежие посты из моего Telegram-канала.</p>
+      </div>
+      <button class="artwork" aria-label="Сменить кассету «Контентище!»" aria-controls="studio" aria-haspopup="dialog"></button>
+    </div>
+    <div class="record-body">
       <a class="channel" href="https://t.me/aciddevAI" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tg"/></svg>@aciddevAI ↗</a>
       <p class="small" role="status" id="feedStatus">Загружаю посты…</p>
       <div id="posts"></div>
@@ -299,6 +343,6 @@
     <p class="small">Настройки сцены вернутся после закрытия.</p>
   </div>
 </dialog>
-<noscript><style>.win{display:block!important;position:static!important}</style></noscript>
+<noscript><style>html,body{height:auto;overflow:auto}#scene,#stage,#intro,#phbox,#boomTab,header,.artwork{display:none}.record[hidden]{display:block!important}</style></noscript>
 </body>
 </html>

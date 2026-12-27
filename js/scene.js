@@ -30,7 +30,7 @@ function palette() {
   const vars = { ink, far, key, sun, ground, paper: dark ? mix(ink, black, .2) : mix(sun, white, .5), text: dark ? mix(sun, white, .4) : ink };
   for (const k in vars) s.setProperty('--' + k, css(vars[k]));
   document.documentElement.classList.toggle('dark', dark);
-  document.querySelector('meta[name=theme-color]').content = css(top);
+  if (!cv.hidden) document.querySelector('meta[name=theme-color]').content = css(top);
 }
 
 // Индексы цветов храним отдельно. Геометрия города меняется только при resize.
@@ -230,5 +230,5 @@ window.Scene = {
   get ph() { return ph; }, get pal() { return pal; }, get dark() { return dark; }, calm,
 };
 addEventListener('resize', resize); resize();
-if (!calm) setInterval(() => { if (!document.hidden) frame(performance.now() / 1000); }, 110);
+if (!calm) setInterval(() => { if (!document.hidden && !cv.hidden && !document.getElementById('studio').open) frame(performance.now() / 1000); }, 110);
 })();
