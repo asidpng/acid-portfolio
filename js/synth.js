@@ -56,6 +56,20 @@ paint();
 
 window.Synth = {
   start, stop, get playing() { return !!timer; },
+  latch(force = 1) {
+    if (muted || !(window.AudioContext || window.webkitAudioContext)) return;
+    const ac = audio(), n = Math.round(ac.sampleRate * .055);
+    const buffer = ac.createBuffer(1, n, ac.sampleRate), samples = buffer.getChannelData(0);
+    for (let i=0; i<n; i++) samples[i]=(Math.random()*2-1)*Math.exp(-7*i/n);
+    for (const [offset, tone, level] of [[0, 1700, .45], [.035, 490, .78]]) {
+      const src=ac.createBufferSource(), filter=ac.createBiquadFilter(), gain=ac.createGain();
+      src.buffer=buffer;
+      filter.type='lowpass'; filter.frequency.value=tone; filter.Q.value=4;
+      gain.gain.value=force*level;
+      src.connect(filter).connect(gain).connect(out);
+      src.start(ac.currentTime+offset);
+    }
+  },
   mute(m) { muted = m; if (out) out.gain.value = m ? 0 : .5; },
   blip(a = 520, b = 260, len = .09) { if (muted) return; audio(); const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'square'; o.frequency.setValueAtTime(a, t); o.frequency.exponentialRampToValueAtTime(b, t + len); env(g, t, .09, len); o.connect(g).connect(out); o.start(t); o.stop(t + len); },
 };

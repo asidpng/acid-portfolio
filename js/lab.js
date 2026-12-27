@@ -58,7 +58,7 @@
     panel.showModal();
     panel.querySelector('.body').scrollTop = 0;
   }
-  document.querySelectorAll('dialog').forEach(panel => {
+  document.querySelectorAll('dialog:not(#studio)').forEach(panel => {
     panel.querySelector('.x').onclick = () => panel.close();
     panel.addEventListener('click', e => {
       if (e.target !== panel) return;

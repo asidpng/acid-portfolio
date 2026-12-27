@@ -269,7 +269,7 @@ const api = window.Ghost = {
 let deadline = 0, previous = 0, slow = 0, recover = 0;
 function tick(now) {
   requestAnimationFrame(tick);
-  if (document.hidden) { last = now; previous = 0; return; }
+  if (document.hidden || document.getElementById('studio').open) { last = now; previous = 0; return; }
   const moving = drag !== null || now - active < 850 || Math.abs(vs) > .05 || hop > .01 || hidden;
   const fps = moving ? 60 : (calm || mood === 'sleep') ? 12 : 30;
   const period = 1000 / (software ? Math.min(fps, moving ? 30 : 16) : fps);

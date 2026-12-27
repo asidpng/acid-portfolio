@@ -38,52 +38,129 @@
   </div>
 </header>
 
-<nav id="tapes" aria-label="Кассеты с разделами" aria-describedby="hint">
+<svg class="defs" width="0" height="0" aria-hidden="true"><defs>
+  <linearGradient id="alloy" x2="0" y2="1">
+    <stop stop-color="#fffdf3"/><stop offset=".045" stop-color="#bbb6ac"/><stop offset=".18" stop-color="#e6e2d7"/><stop offset=".72" stop-color="#bdbab1"/><stop offset=".95" stop-color="#929089"/><stop offset="1" stop-color="#e5dfd4"/>
+  </linearGradient>
+  <linearGradient id="chrome" x1="0" y1="0" x2=".8" y2="1">
+    <stop stop-color="#474542"/><stop offset=".17" stop-color="#fff9ed"/><stop offset=".36" stop-color="#a19f96"/><stop offset=".52" stop-color="#5a5955"/><stop offset=".8" stop-color="#f9f4e7"/><stop offset="1" stop-color="#77736f"/>
+  </linearGradient>
+  <linearGradient id="bakelite" x2="0" y2="1">
+    <stop stop-color="#676563"/><stop offset=".025" stop-color="#383636"/><stop offset=".48" stop-color="#262527"/><stop offset=".98" stop-color="#141417"/><stop offset="1" stop-color="#363435"/>
+  </linearGradient>
+  <linearGradient id="keyCap" x2="0" y2="1"><stop stop-color="#767472"/><stop offset=".1" stop-color="#414142"/><stop offset=".8" stop-color="#252526"/><stop offset=".88" stop-color="#171619"/><stop offset="1" stop-color="#07070a"/></linearGradient>
+  <linearGradient id="lens" x2=".9" y2=".35">
+    <stop stop-color="#fff" stop-opacity=".04"/><stop offset=".32" stop-color="#fff" stop-opacity=".13"/><stop offset=".33" stop-color="white" stop-opacity="0"/><stop offset=".68" stop-color="white" stop-opacity="0"/><stop offset=".69" stop-color="white" stop-opacity=".075"/><stop offset="1" stop-color="white" stop-opacity=".01"/>
+  </linearGradient>
+  <radialGradient id="rubber"><stop stop-color="#080809"/><stop offset=".38" stop-color="#101012"/><stop offset=".7" stop-color="#3b3b3e"/><stop offset=".79" stop-color="#171719"/><stop offset=".83" stop-color="#060608"/><stop offset=".91" stop-color="#38373a"/><stop offset="1" stop-color="#080809"/></radialGradient>
+  <radialGradient id="dome" cx=".35" cy=".2" r=".82"><stop stop-color="#747474"/><stop offset=".48" stop-color="#373738"/><stop offset=".86" stop-color="#101012"/><stop offset="1" stop-color="#242425"/></radialGradient>
+  <radialGradient id="dial"><stop stop-color="#ffce73"/><stop offset=".84" stop-color="#f79b39"/><stop offset="1" stop-color="#c4641b"/></radialGradient>
+  <pattern id="gridMesh" width="6" height="10" patternUnits="userSpaceOnUse"><path d="M0 0h6v10H0zM3 0l2 1v2L3 4 1 3V1zM0 5l2 1v2L0 9zM6 5L4 6v2l2 1z" fill="#121114" fill-rule="evenodd"/><path d="M1 3l2 1 2-1M0 9l2-1m2 0 2 1" stroke="#797878" stroke-width=".6" fill="none"/></pattern>
+  <pattern id="grain" width="5" height="4" patternUnits="userSpaceOnUse"><path d="M0 0h5M0 2h3" stroke="#000" opacity=".09"/><path d="M2 3h3" stroke="#fff" opacity=".1"/></pattern>
+  <pattern id="ticks" width="18" height="14" patternUnits="userSpaceOnUse"><path d="M1 0v13m6-13v6m6-6v6" stroke="#352219" stroke-width="1.5"/></pattern>
+  <pattern id="vents" width="6" height="14" patternUnits="userSpaceOnUse"><path d="M0 0v14" stroke="#747271" stroke-width="3"/><path d="M1 0v14" stroke="#08080a" stroke-width="3"/></pattern>
+  <g id="bolt"><circle r="5" fill="#080809" stroke="#7d7772"/><circle r="3.7" fill="url(#chrome)"/><path d="M-3 -1l6 2m-2 -4l-2 6" stroke="#222122" stroke-width="1.5"/></g>
+  <g id="driver">
+    <circle r="134" cy="3" fill="#060608" stroke="#565558" stroke-width="2"/>
+    <circle r="131" fill="url(#chrome)"/><circle r="126" fill="#121214"/>
+    <circle r="121" fill="#09080a" stroke="#d85e2a" stroke-width="3"/>
+    <circle r="115" fill="url(#rubber)" stroke="#494748" stroke-width="2"/>
+    <circle r="77" fill="none" stroke="#0c0c10" stroke-opacity=".44" stroke-width="21" stroke-dasharray="1 3"/>
+    <circle r="46" fill="#080809" stroke="#4b4a4b" stroke-width="3"/><circle r="39" fill="url(#dome)"/>
+    <circle r="117" fill="url(#gridMesh)" opacity=".68"/>
+    <circle r="113" fill="none" stroke="#000" opacity=".25" stroke-width="9"/>
+    <path d="M-104 -78A130 130 0 0 1 64 -113" fill="none" stroke="white" stroke-width="2" opacity=".8"/>
+  </g>
+  <g id="pot">
+    <ellipse rx="28" ry="27" cy="3" fill="#18171a"/><circle r="26" fill="#3b3939" stroke="#6b6967"/>
+    <circle r="23" fill="url(#chrome)" stroke="#161616" stroke-dasharray="1 2" stroke-width="3"/>
+    <circle r="18" fill="url(#alloy)" stroke="#343333"/><path d="M0 -21v13" stroke="#171617" stroke-width="3"/>
+  </g>
+  <g id="cassettePlayer" font-family="Arial, sans-serif">
+    <!-- Handle, mounting brackets and rubber feet -->
+    <path d="M114 85V26Q114 9 132 9H768Q786 9 786 26V85H760V36H140V85Z" fill="url(#bakelite)" stroke="#0b090a" stroke-width="5"/>
+    <path d="M119 60V26Q119 14 132 14H768Q781 14 781 26V63" fill="none" stroke="#888582" stroke-width="2"/>
+    <rect x="273" y="12" width="354" height="21" fill="url(#vents)" opacity=".6" rx="4"/>
+    <path d="M55 448h122v22H55zm668 0h122v22H723z" fill="#09090b"/>
+    <g fill="url(#chrome)" stroke="#151419" stroke-width="3">
+      <rect x="102" y="60" width="51" height="26" rx="4"/><rect x="747" y="60" width="51" height="26" rx="4"/>
+      <rect x="222" y="66" width="82" height="15" rx="2"/><rect x="320" y="66" width="51" height="15" rx="2"/>
+    </g>
+    <rect x="584" y="64" width="90" height="15" rx="3" fill="url(#vents)" stroke="#09090e" stroke-width="2"/>
+    <rect x="4" y="77" width="892" height="386" rx="20" fill="#0c0b0d" stroke="#09090a" stroke-width="6"/>
+    <rect x="8" y="75" width="884" height="377" rx="16" fill="url(#bakelite)" stroke="#686464" stroke-width="3"/>
+    <rect x="14" y="83" width="872" height="92" rx="9" fill="url(#alloy)" stroke="#131115" stroke-width="3"/>
+    <rect x="16" y="85" width="868" height="88" rx="8" fill="url(#grain)"/>
+    <path d="M21 88H876" stroke="#fefdeb" stroke-width="2"/>
+    <g fill="#19191a">
+      <text x="35" y="134" font-size="44" font-style="italic" font-weight="1000" letter-spacing="-2">ACID</text>
+      <text x="40" y="154" font-size="11" font-weight="700" letter-spacing="2.2">STEREO 90</text>
+      <path d="M151 99v61M638 99v61" stroke="#6e6964" stroke-width="2"/>
+    </g>
+    <rect x="170" y="97" width="452" height="63" rx="4" fill="#18181a" stroke="#7b756c" stroke-width="3"/>
+    <rect x="179" y="104" width="434" height="49" fill="url(#dial)" rx="2"/>
+    <g fill="#321d12" font-size="13" font-weight="bold" font-family="monospace">
+      <text x="187" y="121" xml:space="preserve">FM    88    90    92    94    96    98   100   104   108</text>
+      <rect x="186" y="127" width="420" height="14" fill="url(#ticks)"/>
+      <path d="M186 126h420M186 145h420" stroke="#392518"/>
+      <rect x="180" y="104" width="433" height="48" fill="url(#lens)"/>
+      <path d="M451 103v51" stroke="#9e1507" stroke-width="4"/>
+    </g>
+    <g fill="#1e1e20" font-size="10" letter-spacing="1.5" font-weight="700" text-anchor="middle">
+      <text x="689" y="165">BASS</text><text x="762" y="165">TREBLE</text><text x="835" y="165">VOLUME</text>
+    </g>
+    <use href="#pot" transform="translate(689 124) rotate(-30)"/><use href="#pot" transform="translate(762 124) rotate(30)"/><use href="#pot" transform="translate(835 124) rotate(75)"/>
+    <path d="M19 179H881" stroke="#0a0a0c" stroke-width="5"/>
+    <use href="#driver" x="158" y="314"/><use href="#driver" x="742" y="314"/>
+    <rect x="298" y="184" width="304" height="262" rx="6" fill="url(#bakelite)" stroke="#111113" stroke-width="4"/>
+    <rect x="314" y="192" width="272" height="20" rx="3" fill="#111215"/>
+    <circle cx="329" cy="202" r="4" fill="#ff642a"/>
+    <text x="342" y="206" fill="#ece6d4" font-size="11" font-weight="bold" letter-spacing="2">STEREO CASSETTE</text>
+    <rect x="491" y="198" width="85" height="8" fill="url(#vents)"/>
+    <rect x="312" y="216" width="276" height="177" rx="5" fill="#09090a" stroke="#666" stroke-width="2"/>
+    <g fill="#5b5959" stroke="#161516" stroke-width="5">
+      <circle cx="392" cy="311" r="16"/><circle cx="508" cy="311" r="16"/>
+    </g>
+    <path d="M383 311h18m-9-9v18m107-9h18m-9-9v18" stroke="#111114" stroke-width="6"/>
+    <rect x="315" y="399" width="270" height="39" rx="4" fill="#080809"/>
+    <rect x="318" y="402" width="264" height="33" rx="3" fill="url(#alloy)"/>
+    <path d="M362 401v35m44-35v35m44-35v35m44-35v35m44-35v35" stroke="#161517" stroke-width="4"/>
+    <g fill="#201e20">
+      <circle cx="340" cy="417" r="7" fill="#bf3021"/>
+      <path d="M378 409l14 8-14 8zm50 1v14l-11-7zm11 0v14l-11-7zm23 0v14l11-7zm11 0v14l11-7zm36 10l7-10 7 10zm0 2h14v3h-14zm44-12h5v15h-5zm9 0h5v15h-5z"/>
+    </g>
+    <use href="#bolt" x="29" y="196"/><use href="#bolt" x="871" y="196"/><use href="#bolt" x="29" y="432"/><use href="#bolt" x="871" y="432"/>
+    <rect x="15" y="184" width="870" height="262" fill="url(#grain)" opacity=".4"/>
+  </g>
+</defs></svg>
+<button id="boomTab" type="button" aria-label="Открыть кассеты" aria-haspopup="dialog" aria-controls="studio">
+  <svg viewBox="0 0 900 476" aria-hidden="true"><use href="#cassettePlayer"/></svg>
+  <span>Кассеты <b>›</b></span>
+</button>
+<dialog id="studio" aria-labelledby="studioTitle">
+  <button id="leaveStudio" type="button" aria-label="Закрыть выбор кассет">×</button>
+  <div class="studio-layout">
+    <div class="studio-head">
+      <h2 id="studioTitle">Выбери кассету</h2>
+      <p id="hint">Перетащи её в магнитофон или нажми на неё</p>
+    </div>
+    <button id="deck" type="button" aria-label="Магнитофон">
+      <svg viewBox="0 0 900 476" aria-hidden="true"><use href="#cassettePlayer"/></svg>
+      <span class="meter" aria-hidden="true"></span>
+      <span class="hatch" aria-hidden="true">
+        <span id="bay"></span>
+        <span class="glass"></span>
+      </span>
+    </button>
+    <nav id="tapes" aria-label="Кассеты с разделами" aria-describedby="hint">
   <a class="tape amber" draggable="false" href="#about">Обо мне</a>
   <a class="tape blue" draggable="false" href="#projects">Проекты</a>
   <a class="tape rose" draggable="false" href="#contacts">Связь</a>
   <a class="tape lime" draggable="false" href="#synth">Кислота</a>
   <a class="tape violet" draggable="false" href="#content">Контентище!</a>
 </nav>
-<div id="player">
-  <span id="hint">Вставь кассету<svg viewBox="0 0 42 27"><path d="M2 3 Q12 23 38 17 M25 8 L38 17 26 25"/></svg></span>
-  <button id="deck" aria-label="Магнитофон. Перетащи сюда кассету" type="button">
-    <svg class="stereo" viewBox="0 0 420 224" aria-hidden="true">
-      <defs>
-        <linearGradient id="silver" x2="0" y2="1"><stop stop-color="#fff7de"/><stop offset=".2" stop-color="#e8dcc5"/><stop offset="1" stop-color="#ac9c90"/></linearGradient>
-        <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#665c60"/><stop offset=".14" stop-color="#433b40"/><stop offset="1" stop-color="#292329"/></linearGradient>
-        <radialGradient id="cone"><stop stop-color="#151119"/><stop offset=".44" stop-color="#51434a"/><stop offset=".87" stop-color="#1f1921"/><stop offset="1" stop-color="#675d5f"/></radialGradient>
-        <pattern id="net" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#100e15"/></pattern>
-        <pattern id="ticks" width="12" height="10" patternUnits="userSpaceOnUse"><path d="M1 0v9m6-9v5" stroke="#f9deaa" stroke-width="2"/></pattern>
-        <g id="woofer">
-          <circle r="58" fill="#18141b" stroke="#938583" stroke-width="3"/><circle r="52" stroke="var(--key)" stroke-width="3" fill="url(#cone)"/>
-          <circle r="43" fill="url(#net)"/><circle r="22" fill="#171318"/><circle cy="-1" r="16" fill="url(#metal)" stroke="#77666a" stroke-width="2"/>
-          <path d="M-11 -7Q-5 -16 6 -12" fill="none" stroke="#aa9391" stroke-width="3"/>
-        </g>
-        <g id="knob"><circle r="15" fill="#211a20"/><circle r="11" fill="url(#silver)"/><path d="M0 -10v10" stroke="#211a20" stroke-width="4"/></g>
-      </defs>
-      <g stroke="#19131a" stroke-width="5" stroke-linejoin="round">
-        <path d="M61 49V16Q61 5 72 5H348Q359 5 359 16V49H344V21H76V49Z" fill="url(#metal)"/>
-        <path d="M86 10H334" stroke="#897980" stroke-width="2"/>
-        <path d="M128 50V33H268V50" fill="url(#silver)"/><path d="M151 33V50M174 33V50M197 33V50M220 33V50M243 33V50" stroke-width="3"/>
-        <path d="M278 50V33H302V50" fill="#ff5438"/>
-        <rect x="4" y="46" width="412" height="171" rx="14" fill="#1e1820"/>
-        <rect x="4" y="41" width="412" height="171" rx="13" fill="url(#metal)"/>
-        <rect x="6" y="42" width="408" height="44" rx="8" fill="url(#silver)" stroke-width="4"/>
-        <rect x="91" y="52" width="199" height="23" rx="3" fill="#211820" stroke-width="3"/>
-        <rect x="96" y="54" width="189" height="10" fill="url(#ticks)" stroke="none"/>
-        <path d="M99 69h181" stroke="var(--key)" stroke-width="2"/><path d="M208 52v22" stroke="#ff422d" stroke-width="4"/>
-      </g>
-      <text x="18" y="72" font-family="Handjet,monospace" font-size="25" font-weight="700" fill="#261b21">ACID</text>
-      <circle class="led" cx="307" cy="64" r="6"/><use href="#knob" x="339" y="64"/><use href="#knob" transform="translate(382 64) rotate(45)"/>
-      <use href="#woofer" x="73" y="149"/><use href="#woofer" x="347" y="149"/>
-      <rect x="136" y="92" width="148" height="112" rx="7" stroke="#151018" stroke-width="4" fill="#564c51"/>
-      <rect class="door" x="142" y="98" width="136" height="90" rx="4" stroke-width="3" fill="#17141c"/>
-      <path d="M184 196h52" stroke="#99898c" stroke-width="4" stroke-linecap="round"/>
-    </svg>
-    <span id="bay" aria-hidden="true"></span>
-  </button>
-</div>
+  </div>
+</dialog>
 
 <main>
   <div class="stage" id="stage">

@@ -44,7 +44,7 @@ function route(first) {
   root.classList.toggle('open', !!id);
   document.title = id ? $('#' + id + ' h2').textContent + ' · acid.dev' : 'acid.dev';
   if (id) { $('#' + id + ' .body').scrollTop = 0; $('#' + id + ' .body').focus({ preventScroll: true }); Ghost.mood(LINES[id][0], 2600); say(LINES[id][1]); }
-  else { bubble.hidden = true; if (!first && current) $('.tape[href="#' + current + '"]').focus({ preventScroll: true }); }
+  else { bubble.hidden = true; if (!first && current) $('#boomTab').focus({ preventScroll: true }); }
   Tapes.sync(id);
   Channel.setVisible(id === 'content');
   current = id; scrollTo(0, 0);
