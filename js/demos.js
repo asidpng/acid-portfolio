@@ -87,10 +87,9 @@
       ctx.imageSmoothingEnabled = false;
       ctx.drawImage(background, 0, 0, 1000, 650);
       ctx.imageSmoothingEnabled = true;
-      const size = ghost.tagName === 'IMG' ? 294 : 460;
+      const size = 460;
       ctx.save();
       ctx.translate(500, 214);
-      if (ghost.tagName === 'IMG') ctx.rotate([0,.16,-.16,.35,-.35,.08][pose]);
       ctx.drawImage(ghost, -size / 2, -size / 2, size, size);
       ctx.restore();
       ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--ground');
@@ -127,7 +126,6 @@
       actions.endParty();
       original = { ph: Scene.ph, dark: Scene.dark };
       $('color').value = Scene.ph;
-      $('pose').textContent = $('ghost').querySelector('canvas').hidden ? 'Наклон' : 'Эмоция';
       Ghost.mood(poses[pose]);
       preview();
     };
