@@ -17,10 +17,11 @@ function extract(html) {
     if (!Number.isSafeInteger(id) || id<1 || posts.has(id)) continue;
     const raw = block.match(/<div\b[^>]*class="[^"]*\btgme_widget_message_text\b[^"]*"[^>]*>([\s\S]*?)<\/div>/i)?.[1] || '';
     const text = decode(raw.replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]*>/g,'')).trim();
+    if (/^(?:Channel created|Канал создан|Создан канал)[.!]?$/i.test(text) || /class="[^"]*\btgme_widget_message_service\b/.test(block)) continue;
     const date = block.match(/<time\b[^>]*datetime="([^"]+)"/i)?.[1];
     if (!date || isNaN(Date.parse(date))) continue;
-    const photo = block.match(/(?:tgme_widget_message_photo_wrap|tgme_widget_message_video_thumb)[^>]*?background-image:\s*url\(['"]?(https:\/\/[^'")\s]+)/i)?.[1];
-    const image = photo && /^https:\/\/[\w.-]+\.cdn-telegram\.org\//i.test(photo) ? decode(photo) : null;
+    const photo = block.match(/(?:tgme_widget_message_photo_wrap|tgme_widget_message_video_thumb|tgme_widget_message_photo)[^>]*?background(?:-image)?:\s*url\(['"]?(https:\/\/[^'")\s]+)/i)?.[1];
+    const image = photo && /^https:\/\/(?:[\w-]+\.)*(?:cdn-telegram\.org|telesco\.pe|t\.me)\//i.test(photo) ? decode(photo) : null;
     const media = block.includes('tgme_widget_message_video') ? 'Видео' : image ? 'Фото' : 'Публикация';
     posts.set(id, {id, date, text, media, image});
   }

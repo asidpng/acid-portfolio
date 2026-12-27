@@ -1,6 +1,6 @@
 /* Цвета --ink, --far, --key, --sun, --ground, --paper, --text задаёт js/scene.js по шкале pH */
 :root{--ink:#3f1204;--far:#c23c0a;--key:#ffc23d;--sun:#fff1b0;--ground:#3f1204;--paper:#fff9e2;--text:#3f1204;--hz:62%;
---disk:clamp(112px,20.5vh,168px);--px:"Handjet",monospace}
+--px:"Handjet",monospace}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
 html,body{height:100%;overflow:hidden}
@@ -34,20 +34,6 @@ header>*{pointer-events:auto}
 .dark .logo{color:var(--sun)}
 .tools{display:flex;gap:12px}
 
-/* дискеты */
-.disks{position:fixed;z-index:5;left:0;top:92px;bottom:14px;display:flex;flex-direction:column;justify-content:space-between;width:0}
-.disk{--r:-7deg;--c:#ffcf24;display:block;width:var(--disk);height:0;flex:0 1 calc(var(--disk)*.86);text-decoration:none;color:#1c1712;transform:translateX(-26px) rotate(var(--r));transition:transform .28s cubic-bezier(.2,1.3,.4,1)}
-.disk:hover,.disk:focus-visible{transform:translateX(6px) rotate(calc(var(--r)*.4));z-index:2}
-.disk[aria-current]{transform:translateX(22px) rotate(0);z-index:3}
-.d2{--r:5deg;--c:#3f7df0}.d3{--r:-4deg;--c:#ee3f62}.d4{--r:7deg;--c:#8c8794}
-.shell{display:block;position:relative;width:var(--disk);height:var(--disk);background:var(--c);border:3px solid #1c1712;border-radius:8px;clip-path:polygon(0 0,88% 0,100% 12%,100% 100%,0 100%);box-shadow:inset -5px -5px 0 #0003,inset 4px 4px 0 #fff5}
-.shutter{position:absolute;top:0;left:24%;width:52%;height:27%;background:linear-gradient(90deg,#c9cbd1,#f3f4f6 40%,#aeb1ba);border:solid #1c1712;border-width:0 3px 3px;transition:translate .25s}
-.shutter:after{content:"";position:absolute;right:14%;top:14%;width:24%;height:66%;background:#1c1712}
-.disk:hover .shutter,.disk[aria-current] .shutter{translate:-22% 0}
-.label{position:absolute;left:10%;right:10%;top:36%;bottom:6%;background:#fffdf3;border:3px solid #1c1712;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}
-.label b{font:600 clamp(20px,3.5vh,28px)/1 var(--px)}
-.label i,.label svg{display:block;height:calc(var(--disk)*.22)}
-
 /* призрак */
 .stage{position:fixed;z-index:3;left:50%;top:calc(var(--hz)*.53);width:min(64vh,520px);aspect-ratio:1;transform:translate(-50%,-50%);transition:left .6s cubic-bezier(.3,1.2,.4,1),top .6s cubic-bezier(.3,1.2,.4,1),width .6s}
 #ghost{position:absolute;inset:0;width:100%;height:100%;border:0;background:none;cursor:grab;touch-action:none;border-radius:40%}
@@ -72,7 +58,7 @@ h1{font:600 clamp(40px,9.6vh,76px)/.95 var(--px);text-wrap:balance}
 .open .intro{opacity:0;visibility:hidden}
 
 /* окна */
-.win{position:fixed;z-index:4;left:calc(var(--disk) + 62px);right:390px;max-width:800px;top:92px;max-height:calc(100% - 116px);display:flex;flex-direction:column;background:var(--paper);border:3px solid var(--ink);border-radius:12px;overflow:hidden;box-shadow:8px 8px 0 var(--ink);animation:pop .28s cubic-bezier(.2,1.2,.4,1)}
+.win{position:fixed;z-index:4;left:calc(var(--tape) + 54px);right:390px;max-width:800px;top:92px;max-height:calc(100% - 116px);display:flex;flex-direction:column;background:var(--paper);border:3px solid var(--ink);border-radius:12px;overflow:hidden;box-shadow:8px 8px 0 var(--ink);animation:pop .28s cubic-bezier(.2,1.2,.4,1)}
 .dark .win{border-color:var(--far);box-shadow:8px 8px 0 #0007}
 @keyframes pop{from{transform:translateX(-50px) scale(.96);opacity:0}}
 .bar{flex:none;display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:var(--key);padding-left:20px}
@@ -139,15 +125,8 @@ h1{font:600 clamp(40px,9.6vh,76px)/.95 var(--px);text-wrap:balance}
 @media(min-width:901px) and (max-width:1100px){.win{right:300px}.open .stage{left:calc(100% - 160px);width:260px}}
 
 @media(max-width:900px){
-:root{--disk:min(21vw,96px)}
 header{padding:14px 16px}
 .logo{font-size:36px}
-.disks{top:auto;left:0;right:0;width:auto;bottom:0;height:calc(var(--disk)*.92);flex-direction:row;justify-content:space-evenly}
-.disk{flex:none;width:var(--disk);height:var(--disk);transform:translateY(8px) rotate(calc(var(--r)*.6))}
-.disk:hover,.disk:focus-visible{transform:translateY(2px) rotate(0)}
-.disk[aria-current]{transform:translateY(-10px)}
-.label{left:5%;right:5%;top:33%}
-.label b{font-size:min(5.1vw,23px)}
 .stage{width:min(88vw,46vh);top:calc(var(--hz)*.56)}
 .bubble{left:50%;top:-5%;transform:translateX(-50%);max-width:76vw;font-size:22px}
 .social.square{width:56px;height:54px}.social svg{width:28px;height:28px}
@@ -155,13 +134,13 @@ header{padding:14px 16px}
 .social.gh{left:0}.social.tg{right:0}
 .scribble{display:none}
 h1{font-size:clamp(34px,6.3vh,56px)}
-.intro{width:100%;padding:8px 20px calc(var(--disk)*.92 + 14px)}
+.intro{width:100%;padding:8px 20px calc(var(--shelf) + 14px)}
 .intro p{margin:8px 0 14px}
 .key.big{min-height:56px;font-size:32px}
 .ph{right:16px;top:82px}
 .strip,.strip input{--h:min(20vh,170px)}
 .strip{height:var(--h)}.strip input{width:var(--h)}
-.win{left:12px;right:12px;max-width:none;top:150px;max-height:calc(100% - 150px - var(--disk) - 26px);box-shadow:5px 5px 0 var(--ink)}
+.win{left:12px;right:12px;max-width:none;top:150px;max-height:calc(100% - 150px - var(--shelf) - 26px);box-shadow:5px 5px 0 var(--ink)}
 .body{padding:20px 18px 26px}
 .lead{font-size:20px}
 .open .stage{width:150px;top:97px;left:50%;z-index:3}

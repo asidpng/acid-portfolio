@@ -65,7 +65,7 @@ dialog #toast{bottom:8px;right:10px;font-size:20px;padding:5px 10px}
 #acid-portfolio .key{padding-inline:12px}
 #colorValue{width:4ch}
 @media(max-width:900px){
-  #toast{bottom:calc(var(--disk) + 18px);right:14px;font-size:20px}
+  #toast{bottom:calc(var(--shelf) + 18px);right:14px;font-size:20px}
   dialog #toast{bottom:8px}
   #phbox .strip{align-self:center}
   #hazard{left:16px;top:78px;transform:none;font-size:20px;padding:4px 7px}
@@ -89,8 +89,6 @@ dialog #toast{bottom:8px;right:10px;font-size:20px;padding:5px 10px}
   #phnum{min-width:64px}
 }
 @media(max-height:500px) and (max-width:900px){
-  :root{--disk:62px}
-  .label b{font-size:16px}
   .win{top:72px;max-height:calc(100% - 150px)}
   .open .stage{width:84px;top:36px}
   .intro{padding-bottom:66px}

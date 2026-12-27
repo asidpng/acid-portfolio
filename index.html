@@ -16,6 +16,9 @@
 <link rel="stylesheet" href="lab.css">
 <script defer src="js/lab.js"></script>
 <script defer src="js/demos.js"></script>
+<link rel="stylesheet" href="tapes.css">
+<script defer src="js/tapes.js"></script>
+<script defer src="js/feed.js"></script>
 <script defer src="js/app.js"></script>
 </head>
 <body>
@@ -35,12 +38,52 @@
   </div>
 </header>
 
-<nav class="disks" aria-label="Разделы">
-  <a class="disk d1" href="#about"><span class="shell"><span class="shutter"></span><span class="label"><b>Обо мне</b><i data-px="ghost"></i></span></span></a>
-  <a class="disk d2" href="#projects"><span class="shell"><span class="shutter"></span><span class="label"><b>Проекты</b><i data-px="screen"></i></span></span></a>
-  <a class="disk d3" href="#contacts"><span class="shell"><span class="shutter"></span><span class="label"><b>Связь</b><i data-px="mail"></i></span></span></a>
-  <a class="disk d4" href="#synth"><span class="shell"><span class="shutter"></span><span class="label"><b>Кислота</b><i data-px="wave"></i></span></span></a>
+<nav id="tapes" aria-label="Кассеты с разделами" aria-describedby="hint">
+  <a class="tape amber" draggable="false" href="#about">Обо мне</a>
+  <a class="tape blue" draggable="false" href="#projects">Проекты</a>
+  <a class="tape rose" draggable="false" href="#contacts">Связь</a>
+  <a class="tape lime" draggable="false" href="#synth">Кислота</a>
+  <a class="tape violet" draggable="false" href="#content">Контентище!</a>
 </nav>
+<div id="player">
+  <span id="hint">Вставь кассету<svg viewBox="0 0 42 27"><path d="M2 3 Q12 23 38 17 M25 8 L38 17 26 25"/></svg></span>
+  <button id="deck" aria-label="Магнитофон. Перетащи сюда кассету" type="button">
+    <svg class="stereo" viewBox="0 0 420 224" aria-hidden="true">
+      <defs>
+        <linearGradient id="silver" x2="0" y2="1"><stop stop-color="#fff7de"/><stop offset=".2" stop-color="#e8dcc5"/><stop offset="1" stop-color="#ac9c90"/></linearGradient>
+        <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#665c60"/><stop offset=".14" stop-color="#433b40"/><stop offset="1" stop-color="#292329"/></linearGradient>
+        <radialGradient id="cone"><stop stop-color="#151119"/><stop offset=".44" stop-color="#51434a"/><stop offset=".87" stop-color="#1f1921"/><stop offset="1" stop-color="#675d5f"/></radialGradient>
+        <pattern id="net" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#100e15"/></pattern>
+        <pattern id="ticks" width="12" height="10" patternUnits="userSpaceOnUse"><path d="M1 0v9m6-9v5" stroke="#f9deaa" stroke-width="2"/></pattern>
+        <g id="woofer">
+          <circle r="58" fill="#18141b" stroke="#938583" stroke-width="3"/><circle r="52" stroke="var(--key)" stroke-width="3" fill="url(#cone)"/>
+          <circle r="43" fill="url(#net)"/><circle r="22" fill="#171318"/><circle cy="-1" r="16" fill="url(#metal)" stroke="#77666a" stroke-width="2"/>
+          <path d="M-11 -7Q-5 -16 6 -12" fill="none" stroke="#aa9391" stroke-width="3"/>
+        </g>
+        <g id="knob"><circle r="15" fill="#211a20"/><circle r="11" fill="url(#silver)"/><path d="M0 -10v10" stroke="#211a20" stroke-width="4"/></g>
+      </defs>
+      <g stroke="#19131a" stroke-width="5" stroke-linejoin="round">
+        <path d="M61 49V16Q61 5 72 5H348Q359 5 359 16V49H344V21H76V49Z" fill="url(#metal)"/>
+        <path d="M86 10H334" stroke="#897980" stroke-width="2"/>
+        <path d="M128 50V33H268V50" fill="url(#silver)"/><path d="M151 33V50M174 33V50M197 33V50M220 33V50M243 33V50" stroke-width="3"/>
+        <path d="M278 50V33H302V50" fill="#ff5438"/>
+        <rect x="4" y="46" width="412" height="171" rx="14" fill="#1e1820"/>
+        <rect x="4" y="41" width="412" height="171" rx="13" fill="url(#metal)"/>
+        <rect x="6" y="42" width="408" height="44" rx="8" fill="url(#silver)" stroke-width="4"/>
+        <rect x="91" y="52" width="199" height="23" rx="3" fill="#211820" stroke-width="3"/>
+        <rect x="96" y="54" width="189" height="10" fill="url(#ticks)" stroke="none"/>
+        <path d="M99 69h181" stroke="var(--key)" stroke-width="2"/><path d="M208 52v22" stroke="#ff422d" stroke-width="4"/>
+      </g>
+      <text x="18" y="72" font-family="Handjet,monospace" font-size="25" font-weight="700" fill="#261b21">ACID</text>
+      <circle class="led" cx="307" cy="64" r="6"/><use href="#knob" x="339" y="64"/><use href="#knob" transform="translate(382 64) rotate(45)"/>
+      <use href="#woofer" x="73" y="149"/><use href="#woofer" x="347" y="149"/>
+      <rect x="136" y="92" width="148" height="112" rx="7" stroke="#151018" stroke-width="4" fill="#564c51"/>
+      <rect class="door" x="142" y="98" width="136" height="90" rx="4" stroke-width="3" fill="#17141c"/>
+      <path d="M184 196h52" stroke="#99898c" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <span id="bay" aria-hidden="true"></span>
+  </button>
+</div>
 
 <main>
   <div class="stage" id="stage">
@@ -113,6 +156,15 @@
       <label class="tempo">pH <input type="range" id="ph2" min="0" max="14" step="0.1" value="3"><output id="phout">3</output></label>
       <label class="tempo">Темп <input type="range" id="tempo" min="90" max="160" value="126"><output id="bpm">126</output></label>
       <p class="small">Есть секрет: закрой окно и набери на клавиатуре acid. С телефона пять раз нажми на логотип.</p>
+    </div>
+  </section>
+  <section class="win" id="content" aria-labelledby="t5" hidden>
+    <div class="bar"><h2 id="t5">Контентище!</h2><a class="x" href="#" aria-label="Закрыть">×</a></div>
+    <div class="body" tabindex="-1">
+      <a class="channel" href="https://t.me/aciddevAI" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tg"/></svg>@aciddevAI ↗</a>
+      <p class="small" role="status" id="feedStatus">Загружаю посты…</p>
+      <div id="posts"></div>
+      <button id="retryFeed" class="key small-key" hidden>Обновить</button>
     </div>
   </section>
 </main>
